@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Space Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
+
+  --color-paper: #efe9dc;
+  --color-paper-light: #f8f4ea;
+  --color-paper-deep: #e2d9c5;
+  --color-ink: #151413;
+  --color-ink-soft: #5b564d;
+  --color-signal: #ff5b1f;
+
+  --color-st-wishlist: #8c8574;
+  --color-st-applied: #2a55ff;
+  --color-st-interview: #f0ad00;
+  --color-st-offer: #13915a;
+  --color-st-rejected: #c8102e;
+
+  --animate-slide-in: slide-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade-in: fade-in 220ms ease-out;
+  --animate-rise: rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-travel: travel 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+
+  @keyframes slide-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes travel {
+    0%, 8% { top: 0%; }
+    25%, 33% { top: 33.333%; }
+    50%, 58% { top: 66.666%; }
+    75%, 92% { top: 100%; }
+    100% { top: 0%; }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    min-height: 100svh;
+    background-image: radial-gradient(color-mix(in oklab, var(--color-ink) 9%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-paper-light);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 border-2 border-ink px-5 py-2.5 font-mono text-xs font-semibold tracking-[0.14em] uppercase transition-all duration-150 select-none disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+/* Hard-edged print-style button */
+@utility btn-primary {
+  @apply btn bg-ink text-paper-light shadow-[4px_4px_0_0_var(--color-signal)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--color-signal)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_0_var(--color-signal)];
+}
+
+@utility btn-ghost {
+  @apply btn bg-transparent text-ink hover:bg-ink hover:text-paper-light;
+}
+
+@utility label-mono {
+  @apply font-mono text-[0.68rem] font-medium tracking-[0.18em] text-ink-soft uppercase;
+}
+
+@utility field {
+  @apply w-full rounded-none border-0 border-b-2 border-ink/70 bg-transparent px-0 py-2 font-sans text-base text-ink placeholder:text-ink/35 transition-colors focus:border-signal focus:outline-none focus-visible:outline-none;
+
+  &[aria-invalid="true"] {
+    @apply border-st-rejected;
+  }
+}
+
+@layer components {
+  /* Ticket with punched notches at the stub boundary */
+  .ticket {
+    --stub: 4.5rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--stub) 1fr;
+    background: var(--color-paper-light);
+    border: 2px solid var(--color-ink);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+    box-shadow: 0 0 0 0 var(--st);
+  }
+  .ticket:hover,
+  .ticket:focus-within {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0 0 var(--st);
+  }
+  .ticket::before,
+  .ticket::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--stub) - 11px);
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: var(--color-paper);
+    border: 2px solid var(--color-ink);
+    z-index: 2;
+  }
+  .ticket::before { top: -12px; clip-path: inset(50% 0 0 0); }
+  .ticket::after { bottom: -12px; clip-path: inset(0 0 50% 0); }
+
+  .ticket-stub {
+    background: var(--st);
+    color: var(--st-fg);
+    border-right: 2px dashed var(--color-ink);
+  }
+
+  .vertical-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

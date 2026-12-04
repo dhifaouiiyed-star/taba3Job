@@ -1,0 +1,28 @@
+{
+  "name": "taba3job-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "taba3Job REST API: authentication and job/internship application tracking",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env server.js",
+    "back": "node --watch --env-file-if-exists=.env server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.2",
+    "morgan": "^1.12.1",
+    "zod": "^4.6.7"
+  }
+}
