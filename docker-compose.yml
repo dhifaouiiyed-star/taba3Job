@@ -47,6 +47,8 @@ services:
     image: taba3job-frontend:latest
     container_name: taba3job-frontend
     restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:3000
     ports:
       - "${APP_PORT:-8080}:80"
     depends_on:
