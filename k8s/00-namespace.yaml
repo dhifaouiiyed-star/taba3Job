@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: taba3job
+  labels:
+    team: IYED
+    environment: prod
+    app.kubernetes.io/part-of: taba3job
