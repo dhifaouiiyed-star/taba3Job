@@ -1,5 +1,5 @@
 # Rendered at container start by the nginx image (envsubst):
-#   ${PORT}            port to listen on (Railway injects it; 80 by default)
+#   ${PORT}            port to listen on (Railway injects it; 8080 by default)
 #   ${BACKEND_URL}     where /api is proxied, e.g. http://backend:3000
 #   ${NGINX_RESOLVER}  DNS server(s), read from /etc/resolv.conf by 15-resolver.envsh
 
